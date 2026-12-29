@@ -3,8 +3,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * *' # 1:17 a. m. en Perú
 permissions:
-  contents: read
+  contents: write # guardar las tasas del día
   pages: write
   id-token: write
 concurrency:
@@ -21,6 +23,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Renovar tasas de cambio
+        if: github.event_name != 'push'
+        run: node actualizar-tasas.mjs
       - run: npm test
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
@@ -28,3 +33,11 @@ jobs:
           path: dist
       - id: despliegue
         uses: actions/deploy-pages@v5
+      - name: Guardar las tasas publicadas
+        if: github.event_name != 'push'
+        run: |
+          git diff --quiet -- data/tasas.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Actualizar tasas de cambio' -- data/tasas.json
+          git push
