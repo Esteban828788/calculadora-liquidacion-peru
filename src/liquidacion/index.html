@@ -1,0 +1,201 @@
+<!--{
+  "titulo": "Calculadora de liquidación Perú 2027: general y MYPE",
+  "descripcion": "Calcula tu liquidación en Perú: CTS, gratificación y vacaciones truncas en régimen general, pequeña empresa o microempresa, con cada paso explicado.",
+  "actualizado": "2026-12-29",
+  "scripts": ["calculo.js", "app.js"]
+}-->
+<header class="intro">
+  <h1>Calculadora de liquidación de beneficios sociales Perú 2027</h1>
+  <p>Calcula tu CTS, gratificación y vacaciones truncas al renunciar, ser despedido o terminar contrato. Sirve para régimen general, pequeña empresa y microempresa.</p>
+</header>
+
+<div class="calculadora">
+  <form id="formulario" novalidate>
+    <fieldset>
+      <legend>Régimen de la empresa</legend>
+      <label class="opcion"><input type="radio" name="regimen" value="general" checked> General</label>
+      <label class="opcion"><input type="radio" name="regimen" value="pequena"> Pequeña empresa</label>
+      <label class="opcion"><input type="radio" name="regimen" value="micro"> Microempresa</label>
+      <p class="ayuda">Elige pequeña o microempresa solo si está inscrita en el REMYPE. <a href="#regimen">Cómo saberlo</a></p>
+    </fieldset>
+
+    <div class="par">
+      <div class="campo">
+        <label for="ingreso">Fecha de ingreso</label>
+        <input type="date" id="ingreso" name="ingreso" required>
+      </div>
+      <div class="campo">
+        <label for="cese">Último día de trabajo</label>
+        <input type="date" id="cese" name="cese" min="2025-01-01" required>
+      </div>
+    </div>
+
+    <div class="campo" id="campo-navidad" hidden>
+      <label class="opcion"><input type="checkbox" name="navidadImpaga"> No me pagaron la gratificación de Navidad de ese año</label>
+    </div>
+
+    <div class="campo">
+      <label for="sueldo">Sueldo mensual bruto (S/)</label>
+      <input type="number" id="sueldo" name="sueldo" min="0" step="0.01" inputmode="decimal" required>
+    </div>
+
+    <label class="opcion"><input type="checkbox" name="asignacionFamiliar"> Recibo asignación familiar</label>
+    <label class="opcion"><input type="checkbox" name="eps"> Tengo EPS</label>
+
+    <details class="mas">
+      <summary>Más datos (opcional)</summary>
+      <div class="campo">
+        <label for="variable">Promedio mensual de horas extra o comisiones (S/)</label>
+        <input type="number" id="variable" name="variable" min="0" step="0.01" inputmode="decimal" aria-describedby="ayuda-variable">
+        <p class="ayuda" id="ayuda-variable">Suma lo recibido en los últimos 6 meses y divídelo entre 6. En horas extra, inclúyelo solo si las cobraste en 3 de esos meses o más.</p>
+      </div>
+      <div class="campo">
+        <label for="gratificacionRecibida">Última gratificación recibida, sin el bono de 9% (S/)</label>
+        <input type="number" id="gratificacionRecibida" name="gratificacionRecibida" min="0" step="0.01" inputmode="decimal" aria-describedby="ayuda-grati">
+        <p class="ayuda" id="ayuda-grati">Solo la cobrada dentro del semestre de CTS en que cesas (noviembre a abril, o mayo a octubre). Si no la cobraste en ese semestre, pon 0. Si lo dejas vacío, la estimamos.</p>
+      </div>
+      <div class="campo">
+        <label for="diasPendientes">Días de vacaciones pendientes de años anteriores</label>
+        <input type="number" id="diasPendientes" name="diasPendientes" min="0" step="1" inputmode="numeric" aria-describedby="ayuda-dias">
+        <p class="ayuda" id="ayuda-dias">No cuentes el último año trabajado: ese ya lo calculamos.</p>
+      </div>
+    </details>
+
+    <p id="error" class="error" role="alert"></p>
+    <button type="submit">Calcular liquidación</button>
+  </form>
+
+  <section id="resultado" class="hoja" aria-live="polite" aria-labelledby="titulo-hoja" tabindex="-1">
+    <h2 id="titulo-hoja">Hoja de liquidación</h2>
+    <p id="vacio">Completa las fechas y tu sueldo. Aquí verás cada monto con su operación.</p>
+    <div id="detalle" hidden>
+      <p id="resumen"></p>
+      <dl id="conceptos"></dl>
+      <p class="total"><span>Total bruto</span> <strong id="total"></strong></p>
+      <ul id="notas"></ul>
+      <h3>El mismo caso en cada régimen</h3>
+      <table>
+        <thead><tr><th scope="col">Régimen</th><th scope="col">Total bruto</th></tr></thead>
+        <tbody id="comparacion"></tbody>
+      </table>
+      <button type="button" id="imprimir" class="secundario">Imprimir o guardar en PDF</button>
+    </div>
+  </section>
+</div>
+
+<!-- Espacio AdSense: debajo del resultado, lejos del botón Calcular -->
+
+<article>
+  <p class="aviso">Resultado referencial, antes de descuentos. No reemplaza la hoja de liquidación de tu empleador ni a un contador o abogado laboral. Lee el <a href="{{raiz}}terminos.html">aviso legal</a>. Los cálculos se hacen en tu navegador: no guardamos ni enviamos tus datos.</p>
+
+  <h2>Qué incluye tu liquidación</h2>
+  <div class="tabla">
+    <table>
+      <thead><tr><th scope="col">Beneficio</th><th scope="col">General</th><th scope="col">Pequeña empresa</th><th scope="col">Microempresa</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">CTS por año</th><td>1 remuneración computable</td><td>15 remuneraciones diarias</td><td>No corresponde</td></tr>
+        <tr><th scope="row">Gratificación por semestre</th><td>1 remuneración</td><td>Media remuneración</td><td>No corresponde</td></tr>
+        <tr><th scope="row">Vacaciones por año</th><td>30 días</td><td>15 días</td><td>15 días</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>El empleador debe pagar los beneficios sociales dentro de las 48 horas posteriores al cese. Para generar los beneficios truncos necesitas al menos un mes de servicios.</p>
+
+  <h2>Fórmulas</h2>
+  <h3>CTS trunca</h3>
+  <p class="formula">(remuneración + gratificación recibida ÷ 6) × (meses ÷ 12 + días ÷ 360)</p>
+  <p>Se cuenta desde el último 1 de mayo o 1 de noviembre, o desde tu ingreso si fue después. En pequeña empresa el resultado es la mitad.</p>
+  <h3>Gratificación trunca y bonificación</h3>
+  <p class="formula">remuneración ÷ 6 × meses calendario completos</p>
+  <p>Los periodos son enero a junio y julio a diciembre. Un mes incompleto no suma. En pequeña empresa se parte de media remuneración. A este monto se agrega la bonificación extraordinaria: 9%, o 6.75% si tienes EPS.</p>
+  <h3>Vacaciones truncas</h3>
+  <p class="formula">remuneración × (meses ÷ 12 + días ÷ 360)</p>
+  <p>Se cuenta desde tu último aniversario en la empresa. En pequeña y microempresa el resultado es la mitad.</p>
+
+  <!-- Espacio AdSense: entre fórmulas y ejemplo -->
+
+  <h2>Ejemplo resuelto</h2>
+  <p>Rosa ingresó el 1 de marzo de 2026 y trabajó hasta el 31 de enero de 2027. Ganaba S/ 1,800 en régimen general, sin asignación familiar ni EPS. En diciembre cobró S/ 1,800 de gratificación.</p>
+  <div class="tabla">
+    <table>
+      <thead><tr><th scope="col">Concepto</th><th scope="col">Operación</th><th scope="col">Monto</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">CTS trunca</th><td>(1,800 + 300) ÷ 12 × 3 meses</td><td>S/ 525.00</td></tr>
+        <tr><th scope="row">Gratificación trunca</th><td>1,800 ÷ 6 × 1 mes</td><td>S/ 300.00</td></tr>
+        <tr><th scope="row">Bonificación</th><td>300 × 9%</td><td>S/ 27.00</td></tr>
+        <tr><th scope="row">Vacaciones truncas</th><td>1,800 ÷ 12 × 11 meses</td><td>S/ 1,650.00</td></tr>
+        <tr><th scope="row">Total bruto</th><td></td><td>S/ 2,502.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Con las mismas fechas y sueldo, recibiría S/ 1,232.25 en una pequeña empresa y S/ 825.00 en una microempresa.</p>
+
+  <h2 id="pequena-empresa">Supuestos en pequeña empresa</h2>
+  <p>El régimen MYPE fija los beneficios por año o semestre completo. No encontramos una regla expresa para prorratearlos al cesar, así que <strong>aplicamos el prorrateo del régimen general sobre la mitad del beneficio</strong>. Este supuesto está pendiente de revisión por un contador.</p>
+  <p>Con las fechas y el sueldo del ejemplo anterior, y una gratificación de diciembre de S/ 900:</p>
+  <div class="tabla">
+    <table>
+      <thead><tr><th scope="col">Beneficio</th><th scope="col">Valor del régimen</th><th scope="col">Prorrateo que suponemos</th><th scope="col">Monto</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">CTS</th><td>15 remuneraciones diarias por año</td><td>(1,800 + 900 ÷ 6) × 50% × 3 ÷ 12</td><td>S/ 243.75</td></tr>
+        <tr><th scope="row">Gratificación</th><td>Media remuneración por semestre</td><td>1,800 × 50% × 1 ÷ 6</td><td>S/ 150.00</td></tr>
+        <tr><th scope="row">Bonificación</th><td>9%, o 6.75% con EPS</td><td>150 × 9%</td><td>S/ 13.50</td></tr>
+        <tr><th scope="row">Vacaciones</th><td>15 días por año</td><td>1,800 × 50% × 11 ÷ 12</td><td>S/ 825.00</td></tr>
+        <tr><th scope="row">Total bruto</th><td></td><td></td><td>S/ 1,232.25</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>También suponemos lo siguiente:</p>
+  <ul>
+    <li>En CTS y vacaciones, cada día adicional vale 1/360 del beneficio anual.</li>
+    <li>En la gratificación solo cuentan los meses calendario completos.</li>
+    <li>La base de la CTS incluye un sexto de la media gratificación recibida.</li>
+    <li>La asignación familiar se suma solo si indicas que la recibes.</li>
+    <li>No aplicamos el tope de 90 remuneraciones diarias de CTS, porque la calculadora no conoce lo ya depositado.</li>
+  </ul>
+
+  <h2 id="regimen">Cómo saber qué régimen te corresponde</h2>
+  <p>Que una empresa sea chica no basta. Si no está inscrita en el REMYPE, corresponden los beneficios del régimen general. Revisa también tu fecha de ingreso: quienes ya trabajaban antes de la inscripción pueden conservar el régimen general.</p>
+
+  <h2>Qué no calcula</h2>
+  <ul>
+    <li>Descuentos de AFP, ONP o renta de quinta categoría. Las vacaciones truncas sí están afectas a aportes de pensión.</li>
+    <li>Sueldo pendiente, utilidades e indemnización por despido arbitrario.</li>
+    <li>Depósitos de CTS o gratificaciones de periodos anteriores que te deban.</li>
+    <li>Faltas o licencias sin goce, que pueden reducir los días computables.</li>
+    <li>Trabajo de menos de 4 horas diarias en promedio, que tiene otras reglas.</li>
+  </ul>
+
+  <!-- Espacio AdSense: antes de las preguntas frecuentes -->
+
+  <h2>Preguntas frecuentes</h2>
+  <div id="faq">
+    <details>
+      <summary>¿Me corresponde liquidación si renuncio?</summary>
+      <p>Sí. La CTS, la gratificación y las vacaciones truncas dependen del tiempo trabajado y de tu régimen, no de si renunciaste, te despidieron o terminó tu contrato.</p>
+    </details>
+    <details>
+      <summary>¿Qué pasa si mi contrato termina el 31 de diciembre?</summary>
+      <p>La gratificación de Navidad debe pagarse en la primera quincena de diciembre. Si ya la cobraste, no se vuelve a sumar en la liquidación. Si no te la pagaron, marca esa opción en la calculadora.</p>
+    </details>
+    <details>
+      <summary>¿Cuánto es la asignación familiar?</summary>
+      <p>Equivale al 10% del sueldo mínimo: S/ 123 con el mínimo de S/ 1,230 vigente desde el 1 de octubre de 2026. En las empresas del REMYPE hay criterios distintos sobre si corresponde, así que marca la opción solo si la recibes.</p>
+    </details>
+    <details>
+      <summary>¿Y si no gocé mis vacaciones de años anteriores?</summary>
+      <p>Ingresa esos días en «Más datos». Si pasó más de un año desde que ganaste el derecho sin gozarlas, también puede corresponder una indemnización equivalente a una remuneración, que esta calculadora no incluye.</p>
+    </details>
+  </div>
+
+  <h2>Normas consultadas</h2>
+  <ul>
+    <li><a href="https://noticierocontable.com/ley-compensacion-por-tiempo-de-servicios/">D.S. 001-97-TR, TUO de la Ley de CTS</a>: artículos 2, 3, 4, 16, 18 y 21 (copia no oficial).</li>
+    <li><a href="https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/2AD0D0DFA71EA38705257E26005C8083/$FILE/2_DECRETO_SUPREMO_005_04_07_2002.pdf">D.S. 005-2002-TR, reglamento de gratificaciones</a>: artículos 3, 4 y 5.</li>
+    <li><a href="https://www2.congreso.gob.pe/sicr/cendocbib/con4_uibd.nsf/5A1682A5F748E73205257E23005CCD00/$FILE/1_D_Leg_713_08_11_91.pdf">D. Leg. 713, descansos remunerados</a>: artículos 10, 15, 22 y 23.</li>
+    <li><a href="https://infopublic.bpaprocorp.com/banco-de-leyes/decreto-supremo-013-2013-produce">D.S. 013-2013-PRODUCE, régimen MYPE</a>: artículos 50 y 55 (copia no oficial).</li>
+    <li><a href="https://andina.pe/agencia/noticia-gobierno-oficializa-incremento-de-remuneracion-minima-vital-a-s1300-dos-tramos-1093769.aspx">D.S. 015-2026-TR, sueldo mínimo</a>, según la agencia Andina.</li>
+    <li>Ley 30334, bonificación extraordinaria.</li>
+  </ul>
+  <p>Revisado el <time datetime="2026-12-29">29 de diciembre de 2026</time>.</p>
+</article>

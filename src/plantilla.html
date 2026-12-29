@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{titulo}}</title>
+  <meta name="description" content="{{descripcion}}">
+  <meta name="author" content="Esteban Vilela Meca">
+  <!-- Canonical temporal en GitHub Pages. Al conectar un dominio propio, cambia SITIO en build.mjs. -->
+  <link rel="canonical" href="{{url}}">
+  <link rel="stylesheet" href="{{raiz}}styles.css">
+  {{scripts}}
+</head>
+<body>
+<header class="sitio">
+  <div class="ancho">
+    <a class="marca" href="{{inicio}}">Calculadoras Perú</a>
+    <nav aria-label="Principal"><a href="{{raiz}}liquidacion/">Liquidación</a></nav>
+  </div>
+</header>
+<main>
+{{contenido}}
+</main>
+<footer class="sitio">
+  <div class="ancho">
+    <p>Creado por Esteban Vilela Meca. Resultados referenciales.</p>
+    <nav aria-label="Legal">
+      <a href="{{raiz}}politica-de-privacidad.html">Privacidad</a>
+      <a href="{{raiz}}terminos.html">Términos y aviso legal</a>
+      <a href="{{raiz}}contacto.html">Contacto</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

@@ -18,12 +18,25 @@ body {
   font: 1.0625rem/1.55 "Segoe UI", system-ui, sans-serif;
 }
 
+.ancho { max-width: 68rem; margin: 0 auto; padding: .5rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; }
+.sitio { background: var(--papel); }
+header.sitio { border-bottom: 1px solid var(--linea); }
+footer.sitio { border-top: 1px solid var(--linea); }
+.sitio nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.sitio a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.sitio .marca { color: var(--tinta); font-weight: 700; text-decoration: none; }
+
 main { max-width: 68rem; margin: 0 auto; padding: 2rem 1rem 4rem; }
 h1 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); line-height: 1.15; margin: 0 0 .75rem; text-wrap: balance; }
 h2 { font-size: 1.4rem; line-height: 1.25; margin: 2.5rem 0 .75rem; }
 h3 { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
 a { color: var(--accion); }
 .intro p { max-width: 42rem; margin: 0; }
+
+.lista { list-style: none; padding: 0; margin: 1.75rem 0; max-width: 46rem; }
+.lista li { background: var(--papel); border: 1px solid var(--linea); padding: 1.25rem; }
+.lista h2 { margin: 0 0 .4rem; }
+.lista p { margin: 0; }
 
 .calculadora { display: grid; gap: 1.5rem; margin: 1.75rem 0; }
 form, .campo { display: grid; gap: 1rem; align-content: start; }
@@ -99,6 +112,6 @@ li { margin-bottom: .35rem; overflow-wrap: anywhere; }
 
 @media print {
   body { background: #fff; }
-  .intro, form, article > :not(.aviso), #imprimir { display: none; }
+  .sitio, .intro, form, article > :not(.aviso), #imprimir { display: none; }
   .calculadora { display: block; margin: 0; }
 }

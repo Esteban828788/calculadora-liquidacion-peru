@@ -54,6 +54,7 @@
     if (r.regimen.cts && r.estimada && r.recibida) {
       lista.push('Estimamos en ' + soles(r.recibida) + ' tu última gratificación. Puedes poner el monto exacto en «Más datos».');
     }
+    if (datos.regimen === 'pequena') lista.push('Suponemos que la mitad de cada beneficio se prorratea como en el régimen general. Mira «Supuestos en pequeña empresa».');
     if (Number(datos.sueldo) < r.rmv) {
       lista.push('El sueldo es menor al mínimo de ' + soles(r.rmv) + '. Si trabajas jornada completa, revisa ese dato.');
     }
@@ -125,6 +126,7 @@
   esquema.textContent = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
+    author: { '@type': 'Person', name: document.querySelector('meta[name="author"]').content },
     mainEntity: [...document.querySelectorAll('#faq details')].map((d) => ({
       '@type': 'Question',
       name: d.querySelector('summary').textContent,
