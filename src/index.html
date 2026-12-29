@@ -1,25 +1,29 @@
 <!--{
-  "titulo": "Calculadoras laborales Perú: liquidación y beneficios",
-  "descripcion": "Calculadoras laborales gratuitas para Perú, con la operación de cada monto y las normas consultadas. Calcula tu liquidación en régimen general o MYPE.",
-  "actualizado": "2026-12-29"
+  "titulo": "Calculadoras Perú: dinero, trabajo, salud y monedas",
+  "descripcion": "Calculadoras gratuitas de monedas, liquidación, CTS, IGV, interés compuesto, IMC y porcentajes, con fórmula visible y ejemplo resuelto.",
+  "actualizado": "2026-12-29",
+  "scripts": ["js/buscador.js"]
 }-->
 <header class="intro">
-  <h1>Calculadoras laborales para Perú</h1>
-  <p>Calcula lo que te corresponde y revisa la operación detrás de cada monto. Son gratuitas y no necesitas registrarte.</p>
+  <h1>Encuentra tu calculadora</h1>
+  <p>{{total}} calculadoras y resultados sobre dinero, trabajo, salud y monedas. Cada página muestra la operación.</p>
 </header>
 
-<!-- Al agregar una calculadora, copia un <li>. -->
+<search class="buscador">
+  <label for="buscar">Buscar</label>
+  <input type="search" id="buscar" autocomplete="off" placeholder="100 dólares a soles" aria-describedby="estado">
+  <p id="estado" role="status"></p>
+  <ul id="resultados" class="enlaces"></ul>
+</search>
+
 <ul class="lista">
-  <li>
-    <h2><a href="{{raiz}}liquidacion/">Liquidación de beneficios sociales</a></h2>
-    <p>CTS, gratificación y vacaciones truncas al terminar tu trabajo, en régimen general, pequeña empresa o microempresa.</p>
-  </li>
+{{tarjetas}}
 </ul>
 
-<!-- Espacio AdSense: portada, debajo de la lista -->
+<!-- Espacio AdSense: portada, debajo de las categorías -->
 
 <article>
   <h2>Cómo se hacen los cálculos</h2>
-  <p>Cada calculadora muestra su fórmula, un ejemplo resuelto, las normas consultadas y la fecha de revisión. Cuando una regla admite dudas, el supuesto que usamos aparece en la página.</p>
-  <p>Las operaciones se realizan en tu navegador: no recibimos tu sueldo ni tus fechas. Los resultados son referenciales y no reemplazan a un contador o abogado laboral.</p>
+  <p>Cada calculadora muestra su fórmula, un ejemplo y la fecha de sus datos. Cuando una regla admite dudas, el supuesto que usamos aparece en la página.</p>
+  <p>Las operaciones se realizan en tu navegador: no recibimos los datos que escribes. Los resultados son referenciales y no reemplazan a un profesional.</p>
 </article>

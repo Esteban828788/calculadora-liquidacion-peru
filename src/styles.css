@@ -33,10 +33,19 @@ h3 { font-size: 1.05rem; margin: 1.5rem 0 .4rem; }
 a { color: var(--accion); }
 .intro p { max-width: 42rem; margin: 0; }
 
-.lista { list-style: none; padding: 0; margin: 1.75rem 0; max-width: 46rem; }
-.lista li { background: var(--papel); border: 1px solid var(--linea); padding: 1.25rem; }
+.lista { list-style: none; padding: 0; margin: 1.75rem 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+.lista li { margin: 0; background: var(--papel); border: 1px solid var(--linea); padding: 1.25rem; }
 .lista h2 { margin: 0 0 .4rem; }
 .lista p { margin: 0; }
+
+.migas { font-size: .92rem; margin-bottom: 1rem; }
+.buscador { display: block; margin: 1.75rem 0; max-width: 46rem; }
+.buscador label { font-weight: 600; }
+#estado { margin: .5rem 0; min-height: 1.6em; color: var(--suave); }
+.enlaces { list-style: none; padding: 0; margin: .5rem 0 1rem; display: grid; gap: 0 1.5rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.enlaces li { margin: 0; }
+.enlaces a { display: block; padding: .55rem 0; }
+.directorio details { border-bottom: 1px solid var(--linea); }
 
 .calculadora { display: grid; gap: 1.5rem; margin: 1.75rem 0; }
 form, .campo { display: grid; gap: 1rem; align-content: start; }
@@ -48,7 +57,7 @@ legend { padding: 0; }
 .opcion input { width: 1.2rem; height: 1.2rem; flex: none; accent-color: var(--accion); }
 .ayuda { margin: 0; color: var(--suave); font-size: .92rem; }
 
-input[type="date"], input[type="number"] {
+input[type="date"], input[type="number"], input[type="search"], select {
   width: 100%;
   min-width: 0;
   min-height: 2.9rem;
@@ -90,13 +99,19 @@ dd { margin: 0; font-variant-numeric: tabular-nums; }
 dd.operacion { grid-column: 1 / -1; color: var(--suave); font-size: .92rem; }
 .total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin: .9rem 0; }
 .total strong { font-size: 1.9rem; font-variant-numeric: tabular-nums; }
-#notas { padding-left: 1.1rem; color: var(--suave); font-size: .92rem; }
+#notas, .notas { padding-left: 1.1rem; color: var(--suave); font-size: .92rem; }
 #imprimir { margin-top: 1.25rem; }
 
 article { max-width: 46rem; }
 .aviso { border: 1px solid var(--linea); padding: .9rem 1rem; }
 .formula { background: var(--papel); border: 1px solid var(--linea); padding: .7rem 1rem; margin: .4rem 0; }
-.tabla { overflow-x: auto; }
+.tabla { overflow-x: auto; margin: 1.25rem 0; }
+caption { text-align: left; font-weight: 600; padding-bottom: .35rem; }
+figure { margin: 1.25rem 0 0; }
+figure svg { display: block; width: 100%; height: auto; }
+figure rect { fill: var(--accion); }
+figure path { stroke: var(--tinta); }
+figcaption { color: var(--suave); font-size: .92rem; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: .55rem .75rem .55rem 0; border-bottom: 1px solid var(--linea); text-align: left; vertical-align: top; }
 tr.actual { font-weight: 700; }

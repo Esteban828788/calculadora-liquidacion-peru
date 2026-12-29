@@ -1,0 +1,8 @@
+{
+  "actualizado": "2026-12-29",
+  "alturas": { "mujer": [140, 185], "hombre": [150, 205] },
+  "pesoIdeal": [140, 205],
+  "combinaciones": { "pesos": [45, 125, 5], "alturas": [145, 200, 5], "imcMinimo": 17, "imcMaximo": 45 },
+  "calorias": { "edades": [20, 25, 30, 40, 50, 60, 70], "pesos": { "mujer": [50, 55, 60, 65, 70, 80, 90], "hombre": [60, 65, 70, 75, 80, 90, 100] }, "altura": { "mujer": 160, "hombre": 172 } },
+  "agua": [40, 120, 2]
+}

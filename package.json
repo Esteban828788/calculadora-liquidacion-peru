@@ -1,0 +1,10 @@
+{
+  "name": "calculadoras-peru",
+  "private": true,
+  "author": "Esteban Vilela Meca",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node build.mjs && node --test"
+  }
+}

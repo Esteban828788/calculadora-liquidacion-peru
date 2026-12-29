@@ -1,22 +1,32 @@
 # Calculadoras Perú
 
-Portal estático de calculadoras laborales, por Esteban Vilela Meca.
+Portal estático de calculadoras, por Esteban Vilela Meca. Sin dependencias; requiere Node 22 o posterior.
 Sitio: https://esteban828788.github.io/calculadora-liquidacion-peru/
 
 ```
-node --test       # pruebas
-node build.mjs    # genera dist/
+npm run build   # genera dist/
+npm test        # genera dist/ y ejecuta todas las pruebas
 ```
 
-Requiere Node 22 o posterior. Cada push a `main` ejecuta las pruebas y publica el sitio.
+Cada push a `main` ejecuta `npm test` y publica solo si pasa.
 
-## Agregar una calculadora
+## Estructura
 
-1. Copia `src/liquidacion/` como, por ejemplo, `src/cts/`.
-2. Cambia el comentario JSON inicial de `index.html`, el contenido, `calculo.js` y sus pruebas.
-3. Agrega su enlace en `src/index.html` y en el menú de `src/plantilla.html`.
+- `data/`: tasas, sueldos, UIT, montos y rangos. **Editar aquí cambia todas las páginas.**
+- `src/js/`: fórmulas compartidas por el generador, el navegador y las pruebas.
+- `motores/`: convierten los datos en páginas, uno por categoría.
+- `src/*.html` y `src/liquidacion/`: páginas escritas a mano.
+- `build.mjs`: plantilla de calculadora, enlaces, buscador y sitemaps.
 
-El sitemap y `canonical` se generan solos. Los enlaces internos se escriben con `{{raiz}}`.
+## Mantenimiento
+
+| Dato | Archivo | Frecuencia |
+|---|---|---|
+| Tipos de cambio | `data/tasas.json` (cambia también `actualizado`) | Semanal |
+| Comisiones, prima y tope de AFP | `data/laboral.json` | Trimestral |
+| UIT y sueldo mínimo | `data/laboral.json`; el sueldo mínimo también en `src/liquidacion/calculo.js` | Al publicarse el decreto |
+
+Al editar `data/laboral.json`, cambia también su `actualizado`.
 
 ## Conectar un dominio propio
 
